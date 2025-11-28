@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-A minimalist, mobile-first shopping list application that enables collaborative shopping with real-time price tracking through photo-based OCR. Users can create shopping lists, share them with others, and track expenses as they shop by photographing price tags.
+A minimalist, mobile-first shopping list application that enables collaborative shopping with real-time price tracking through photo-based OCR. Users can create shopping lists, share them with others, and track expenses as they shop by photographing price tags. **The app automatically saves shopping history and provides intelligent recommendations based on past purchases, learning user patterns to suggest lists and items at the perfect time.**
 
 ---
 
@@ -31,6 +31,9 @@ A minimalist, mobile-first shopping list application that enables collaborative 
 3. **Real-time Updates**: Lisa sees rolling total and what Mark has purchased in real-time
 4. **Price History**: Both can see price trends for frequently bought items
 5. **Budget Tracking**: Set budget limits and get alerts when approaching limit
+6. **Smart Recommendations** ⭐: App notifies Lisa "Time for weekly groceries!" and suggests a pre-filled list based on past 4 weeks
+7. **Reuse Lists**: Mark quickly reuses last week's shopping list, saving 10 minutes of manual entry
+8. **Pattern Learning**: After 3-4 shops, app learns Lisa buys milk every 5 days and reminds her
 
 ---
 
@@ -43,6 +46,7 @@ App Structure
 ├── Home (Shopping Lists)
 ├── Active Shopping Session
 ├── Item Catalog (Popular Items)
+├── Shopping History & Recommendations ⭐ NEW
 ├── Price History
 └── Settings
 ```
@@ -1027,7 +1031,43 @@ function categorizeItem(itemName) {
 
 ### 7.1 Must-Have (Phase 1)
 
-#### **1. Share List via Link**
+#### **1. Shopping History & Smart Recommendations** ⭐ NEW FEATURE
+```
+Features:
+- Automatically save completed shopping lists with date/time
+- View history of all past shopping trips
+- See what you bought, when, and for how much
+- Reuse previous lists instantly
+- Smart recommendations based on shopping patterns:
+  * "It's time to shop!" notifications
+  * Pre-filled lists based on frequency
+  * Individual item suggestions
+  * Budget predictions
+
+Implementation:
+- Save to shoppingHistory collection on list completion
+- Track shopping frequency and patterns
+- Detect recurring lists (e.g., "Weekly Groceries" every 7 days)
+- Analyze item purchase intervals
+- Generate recommendations using pattern detection algorithms
+- Push notifications for timely suggestions
+
+Benefits:
+- Users never have to recreate lists
+- Saves 5-10 minutes per shopping trip
+- Never forget frequently purchased items
+- Learn from spending history
+- Increases app stickiness and retention
+
+Data Model:
+- ShoppingHistory: Complete list snapshots with timestamps
+- ShoppingPattern: User shopping behavior analysis
+- Recommendation: AI-generated suggestions
+
+See SHOPPING_HISTORY_FEATURE.md for detailed implementation
+```
+
+#### **2. Share List via Link**
 ```
 Features:
 - Generate shareable link
@@ -1323,6 +1363,8 @@ Caching:
 - [ ] Price scanning with OCR
 - [ ] Offline support
 - [ ] List sharing
+- [ ] Shopping history (save completed lists) ⭐ NEW
+- [ ] History view with reuse functionality ⭐ NEW
 - [ ] Testing & bug fixes
 - [ ] Deploy to TestFlight / Play Store Beta
 
@@ -1338,6 +1380,12 @@ Caching:
 ### Phase 2: Enhancement (4 weeks)
 
 **Features:**
+- [ ] Smart Recommendations System ⭐ NEW
+  - [ ] Pattern detection (shopping frequency, recurring lists)
+  - [ ] Item frequency analysis
+  - [ ] "Time to shop" notifications
+  - [ ] Pre-filled list suggestions
+  - [ ] Individual item reminders
 - [ ] Voice input
 - [ ] Smart categorization
 - [ ] Budget tracking & alerts
@@ -1772,6 +1820,18 @@ Good luck building! 🚀
 
 ---
 
-**Document Version:** 1.0
+## Related Documents
+
+- **POC_PLAN.md** - 2-week proof of concept plan for testing OCR price scanning accuracy
+- **SHOPPING_HISTORY_FEATURE.md** - Detailed specification for shopping history and smart recommendations feature
+- **CLAUDE.md** - General AI assistant guide for the codebase
+
+---
+
+**Document Version:** 1.1
 **Last Updated:** 2025-11-28
 **Created By:** AI Assistant
+
+**Changelog:**
+- v1.1 (2025-11-28): Added Shopping History & Smart Recommendations feature as Phase 1 priority
+- v1.0 (2025-11-28): Initial comprehensive plan
